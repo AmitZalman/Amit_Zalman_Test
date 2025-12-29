@@ -1,0 +1,362 @@
+Amit Zalman Test
+————————————————
+Question 1 – KNN (Classification)
+Q = (2,1)
+
+Euclidean distance  -  d=sqrt((x_2-x_1)²+(y_2-y_1)²)
+
+Point A distance : (1,1) -> cat
+
+d(QA) = sqrt( 2 - 1)² + (1 - 1)² => sqrt(1)
+d(QA) = 1
+
+Point B distance : (2,2)
+d(QB) = sqrt( 2 - 2)² + (1 - 2)² => sqrt(1)
+d(QB) = 1
+
+Point C distance : (4,4)
+d(QC) = sqrt( 2 - 4)² + (1 - 4)² => sqrt(13) = 3.606
+d(QC) = 3.606
+
+Answer : if K = 2 or K = 1 then and because the wighted distance is the same the answer is a tie if we choose K = 3 then its all the points the answer is dog  
+
+——————————————————
+
+Question 2 – Confusion Matrix (Open Question)
+                Confusion Matrix
+                      Predicted Pass    predicted  Fail
+True Pass           8                                  3
+True Fail             2                                   7
+
+——————————————————
+
+Question 3 – Hyperparameters
+
+Which of the following is NOT a hyper parameter
+A. Number of neighbors K in KNN B. Polynomial degree in polynomial regression C. Maximum depth of a decision tree D. Weights learned during model training E. Threshold in logistic regression
+
+——————————————————
+Question 4 – Linear Regression Metrics
+
+Given the regression model:
+ŷ = 2x + 1
+And the following observations:
+(0,1), (1,3), (2,5), (3,9)
+
+MSE:
+X = 0 | y_real = 1 || y_hat = 2 * 0+ 1 => 1 || error = 0 || error² =4
+X = 1 | y_real = 3 || y_hat = 2 * 1 + 1 => 3 || error = 0 || error² =4
+X = 2 | y_real = 5 || y_hat = 2 * 2 + 1 => 5 || error = 0 || error² =4
+X = 3 | y_real = 9 || y_hat = 2 * 3 + 1 => 7 || error = 2 || error² =4
+Mse = sum(error² / len(error) ) => 4/4 = 1
+
+R²:
+mean(y) = (1 + 3 + 5 + 9) /4 = 18/4 = 4.5
+SST:
+Y = 1 => y_real - mean(y) => -3.5² => 12.25
+Y = 3 => y_real - mean(y) => -1.5² => 2.25
+Y = 5 => y_real - mean(y) => 1.5² => 0.25
+Y = 9 => y_real - mean(y) => 4.5² => 20.25
+Sst = 12.25 + 2.25 + 0.25 + 20.25 = 35
+Sse = 4
+R² = 1 - (4 / 35) = 1 - 0.114 = 0.886 
+Adjusted R²:
+
+Adjusted R² = 1 - (1 - R²) \ (n-1)(n-p-1)
+N = 4 
+P = 1
+
+Adjusted R²  = 1 - (1 - 0.886) * 2/3 ==> 1 - (0.114 * 1.5) ==> 1 - 0.171 = 0.829
+
+
+——————————————————
+Question 5 – Decision Tree (Classification):
+Gini = 1 - (ps² - pfl² )
+Ps = 0.5
+Pf = 0.5
+Gini Root: = 1 - (0.5² - 0.5²) = 0.5
+Gini gain  = gini root - gini wight after split
+
+A - x =< 2:
+Left (x = 1,2)=  2s0f
+GiniL  = 0 
+Right ( x = 3 , 4 , 5, 6)  = 2s 4f
+GiniR= 1 - ( (2 / 6)² + (4 / 6 )²) = 0.444
+Wighted = (2 / 8) * 0 + (6 / 8) * 0.444 = 0.333
+Gini gain = 0.5 - 0.333 = 1.667
+
+A - x =< 3:
+Left (x = 1, 2 , 3) = 3s0f
+GiniL  = 0
+Right ( x =  4 , 5, 6)  = 1s 4f
+GiniR= 1 - ( (1 / 5)² + (4 / 5 )²) = 0.32
+Wighted = (3 / 8) * 0 + (5 / 8) * 0.32 = 0.2
+Gini gain = 0.5 - 0.2 = 0.3
+
+A - x =< 4:
+Left (x = 1,2 , 3 ,4) (3s,1f)
+GiniL  = 1 - ( (3 / 4)² + (1 / 4 )²) = 0.375,
+Right ( x = 5 , 6 , 7, 8)  (1s,3f)
+GiniR= 1 - ( (1 / 4)² + (3 / 4 )²) = 0.375
+Wighted = (2 / 8) * 0.375 + (6 / 8) * 0.375 = 0.375
+Gini gain = 0.5 - 0.375 = 0.125
+
+A - x =< 7:
+Left (x = 1,2 , 3, 4 ,5 ,6 ,7) (3s,4f)
+GiniL  = 1 - ( (3 / 7)² + (4 / 7 )²) = 0.4898
+Right ( x = 8) (1s , 0f)
+GiniR= 0
+Wighted = (7/ 8) * 0.4898 + (1 / 8) * 0 = 0.4286
+Gini gain = 0.5 - 0.4286 = 0.0714
+
+——————————————————
+Question 6 – Logistic Regression (Threshold)
+ z = w_0 x_0 + w_1 x_1 + b
+W0 = 2
+W1 = -1 
+Threshold = 70%
+Bias = 0 
+Input x = (1 , 1)
+
+Predicted threshold = 1 / (1 + e^-1) == > 0.731%
+Answer : the answer is B above the threshold
+——————————————————
+
+Question 7 – KNN (Regression)
+
+Q = (2,1)
+
+Euclidean distance  -  d=sqrt((x_2-x_1)²+(y_2-y_1)²)
+
+Point A distance : (1,1) ->  y = 10
+
+d(QA) = sqrt( 2 - 1)² + (1 - 1)² => sqrt(1)
+d(QA) = 1
+
+Point B distance : (2,2) -> y = 20
+d(QB) = sqrt( 2 - 2)² + (1 - 2)² => sqrt(1)
+d(QB) = 1
+
+Point C distance : (4,4) -> y = 40
+d(QC) = sqrt( 2 - 4)² + (1 - 4)² => sqrt(13) = 3.606
+d(QC) = 3.606
+
+Closest N  = point (A , B)
+Average Nearest N — >    (10 + 20) / 2 = 15
+ Final answer for Q(2 , 1) -> y = 15
+——————————————————
+
+Question 8 – Confusion Matrix (Accuracy)
+
+           Pred1  Pred2  Pred3
+True1   3           1           0
+True2   2          4           1
+True3   0          1           5
+
+Accuracy  = sum of left up to right bottom diagonal divided by the sum of the the samples == >
+ 3 + 4 + 5 = 12 
+3 + 1 + 0 + 2 + 4 + 1 +0 + 1 + 5 = 17
+Accuracy = 12 / 17 = 0.706 == > 70.6 %
+——————————————————
+
+Question 9 – Overfitting
+
+A model achieves very high accuracy on the training set but low accuracy on the test set
+What does this indicate
+A. Underfitting B. Overfitting C. Balanced model D. Unsupervised learning
+——————————————————
+
+Question 10 – SVM (Decision Surface)
+
+
+ W0x0 + w1x1 +w2x2 +b = 0
+W0 = 1
+W1 = -1 
+W2  = 2
+Bias = -3 
+Input x = (2 , 1 , 1)
+
+Z = 2 * 1 + (-1) * 1 + 2 * 1 + (-3) 
+Z = 0
+
+A. Intrusion detected
+B. No intrusion
+C. Point lies exactly on the surface
+D. Cannot be determined
+
+
+——————————————————
+
+Question 11 – Random Forest
+
+What is Out-of-Bag Error in Random Forest
+A. Error calculated on the test set only B. Error calculated using samples not selected in bootstrap sampling C. Error caused by too many trees D. Error that applies only to regression problems
+——————————————————
+
+
+Question 12 – Elbow Method
+	•	Degree 1 → MSE = 50
+	•	Degree 2 → MSE = 22
+	•	Degree 3 → MSE = 18
+	•	Degree 4 → MSE = 17
+
+Answer is : C , 3
+——————————————————
+
+
+Question 13 – KNN (Distance Calculation)
+Q = (2, 2 , 2)
+
+Euclidean distance   d=sqrt((x_2-x_1)²+(y_2-y_1)² + (z_2 - z_1)²)
+
+Point A distance : (1,2,1) -> cat
+
+d(QA) = sqrt( 1 - 2)² + (2 - 2)² + (1 - 2)² => sqrt(2)
+d(QA) = 1.41
+
+Point B distance : (2, 0 , 2)
+d(QB) = sqrt( 2 - 2)² + (0 - 2)² + (2 - 2)² => sqrt(4)
+d(QB) = 2
+
+Point C distance : (3 , 3, 0)
+d(QC) = sqrt( 3 - 2)² + (3 - 2)² + (0 - 2)² => sqrt(6) 
+d(QC) = 2.45
+
+Point D distance : (0 ,1 ,3)
+d(QD) = sqrt( 0 - 2)² + (1 - 2)²+ (3 - 2)²  => sqrt(6) = 3.606
+d(QD) = 2.45
+
+3 closest neighbors is : Points A,B,C
+
+
+
+——————————————————
+
+Question 14 – MSE Calculation
+y = [2,4,6] ŷ = [3,5,4]
+
+Error1 =  2 - 3 = -1 ->Error1² = 1
+Error2 = 3 - 5 = -1->Error2² = 1
+Error3 = 6 - 4 = 2->Error3² = 4
+
+Sum Squared error = 6
+MSE = 6 / 3 = 2
+
+——————————————————
+Question 15 – Standard Deviation
+
+Given the dataset:
+x = [4, 7, 10, 10, 13, 15, 15, 18, 20, 28]
+Calculate the population standard deviation
+
+N = 10
+Avarage = (4 + 7 + 10 + 10+ 13 + 15 +15 + 18 + 20 +28 )/10 == >14
+
+X = 4 change  = 4 -14 = -10² = 100
+x= 7 change  = 7 -14 = -7² = 49
+X = 10 change  = 10 -14 = -4² = 16
+X =10 change  = 10 -14 = -4² = 16
+X = 13 change  = 13 -14 = -1² = 1
+x= 15 change  = 15 -14 = 1² = 1
+X = 15 change  = 15 -14 = 1² = 1
+X =18 change  = 18 -14 = 4² = 16
+X = 20 change  = 20 -14 = 6² = 36
+x= 28 change  = 28 -14 = 14² = 196
+
+100 + 49 + 16 + 16 + 1 + 1 + 1+ 16 +36 + 196 = 432
+Deviation² = 432 / 10 =  43.2
+Deviation = root43.2 = 6.57
+——————————————————
+
+Question 16 – Supervised Learning
+
+
+A. The data has no labels B. The model learns using rewards and penalties C. The data includes input features and known output labels D. The model performs clustering only
+——————————————————
+
+Question 17 – Regression vs Classification
+
+What is the main difference between Regression and Classification problems
+A. Regression predicts categories while classification predicts numbers B. Regression predicts continuous values while classification predicts discrete classes C. Classification is always unsupervised D. There is no difference between them
+
+——————————————————
+
+Question 18 – Regression Tree (Final Leaf MSE: Weighted vs Unweighted)
+	•	Group A:
+	◦	Number of samples: ( n_A = 2 )
+	◦	Mean Squared errors: ( 5 )
+	•	Group B:
+	◦	Number of samples: ( n_B = 8 )
+	◦	Mean Squared errors: ( 4 )
+
+MSE.overall = (n_A /n) * MSE.A  + (n_B /n) * MSE.B
+MSE.overall = (2 / 10) * 5 + (8 / 10) * 4
+MSE.overall = 4.2
+——————————————————
+
+Question 19 – Train vs Test
+
+What is the role of the Training Set compared to the Test Set
+A. Training is used for evaluation, test is used for learning B. Both are used for learning C. Training is used to learn model parameters, test is used to evaluate performance on unseen data D. Test set is used only for normalization
+——————————————————
+
+Question 20 – Random Forest Tasks
+
+Which types of problems can Random Forest solve
+A. Classification only B. Regression only C. Both classification and regression D. Unsupervised problems only
+——————————————————
+
+Question 21 – Decision Tree (Regression)
+
+The transformation looks like this : x² + x + b
+So:
+
+For X = 4
+[1 , 4 , 16]
+For X = 8
+[1 , 8 , 64]
+For X = 10
+[1 , 10 , 100]
+
+Means the Answer is B : 
+[
+ 1   4   16
+ 1   8   64
+ 1  10  100
+]
+
+——————————————————
+Question 22 – Polynomial Regression
+
+What is the effect of increasing the polynomial degree in a regression model
+A. Always reduces error on new data B. Increases model complexity and risk of overfitting C. Reduces number of features D. Converts regression into classification
+——————————————————
+
+Question 23 - Adjusted R²
+
+You are comparing two regression models trained on the same dataset:
+	•	Model A: uses 2 features
+	•	Model B: uses 5 features
+Both models have a similar R² score
+Why is Adjusted R² preferred over R² in this situation?
+Options
+
+A) Adjusted R² always increases when more features are added B) Adjusted R² penalizes models for adding features that do not improve the model significantly C) Adjusted R² ignores the number of features and only measures error D) Adjusted R² can only be used for polynomial regression
+——————————————————
+
+Question 24 – Logistic Regression Output
+
+The output of Logistic Regression after applying the sigmoid function represents:
+A. A class label directly B. A distance from the decision boundary C. A probability estimate D. A regression value
+——————————————————
+
+Question 25 – Evaluation Metric
+
+Which metric is most commonly used to evaluate classification accuracy
+A. Mean Squared Error B. Accuracy C. Variance D. Standard Deviation
+
+
+
+
+
+
